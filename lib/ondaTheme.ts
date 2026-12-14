@@ -37,27 +37,28 @@ export const NEU_COLORS = {
   darkBlue: "#152A45",
 } as const;
 
-/** Neumorphism 100%. Fondo gris claro; no oscurecer la página. */
+/** Glass reconstruction: warm neutral, translucent surfaces, low-relief shadows.
+ * Keep the existing token names for compatibility with every chat component. */
 const NEU_LIGHT = {
-  bg: "#d2d6dc",
-  surface: "#e0e5ec",
-  shadowDark: "rgba(100, 105, 115, 0.8)",
-  shadowLight: "rgba(255, 255, 255, 0.99)",
-  insetDark: "rgba(100, 105, 115, 0.75)",
-  insetLight: "rgba(255, 255, 255, 0.9)",
-  border: "rgba(0,0,0,0.12)",
-  borderSoft: "rgba(0,0,0,0.08)",
+  bg: "#f4efe9",
+  surface: "rgba(255,255,255,0.86)",
+  shadowDark: "rgba(36,49,72,0.12)",
+  shadowLight: "rgba(255,255,255,0.85)",
+  insetDark: "rgba(36,49,72,0.06)",
+  insetLight: "rgba(255,255,255,0.65)",
+  border: "rgba(83,107,143,0.24)",
+  borderSoft: "rgba(83,107,143,0.16)",
 } as const;
 
 const NEU_DARK = {
-  bg: "#2d2d2d",
-  surface: "#363636",
-  shadowDark: "rgba(0, 0, 0, 0.4)",
-  shadowLight: "rgba(255, 255, 255, 0.03)",
-  insetDark: "rgba(0, 0, 0, 0.5)",
-  insetLight: "rgba(255, 255, 255, 0.04)",
-  border: "rgba(255,255,255,0.06)",
-  borderSoft: "rgba(255,255,255,0.04)",
+  bg: "#182335",
+  surface: "rgba(31,45,67,0.92)",
+  shadowDark: "rgba(0,0,0,0.24)",
+  shadowLight: "rgba(255,255,255,0.10)",
+  insetDark: "rgba(0,0,0,0.12)",
+  insetLight: "rgba(255,255,255,0.06)",
+  border: "rgba(190,211,245,0.24)",
+  borderSoft: "rgba(190,211,245,0.16)",
 } as const;
 
 export type OndaThemeOptions = { useFallback?: boolean };
@@ -74,9 +75,9 @@ export function createOndaTheme(mode: OndaMode, options?: OndaThemeOptions) {
     surface2: neu.surface,
     border: neu.border,
     borderSoft: neu.borderSoft,
-    ink: isDark ? "#f0f0f0" : "#2d2d2d",
+    ink: isDark ? "#f0f5ff" : "#26364a",
     muted: isDark ? "#a0a0a0" : palette.gray,
-    muted2: isDark ? "#888" : palette.lightGray,
+    muted2: isDark ? "#b6c3dd" : "#58687b",
     brand: palette.orange,
     naranja: palette.orange,
     orange: palette.orange,
@@ -93,23 +94,11 @@ export function createOndaTheme(mode: OndaMode, options?: OndaThemeOptions) {
     warnText: "#c41e3a",
   } as const;
 
-  /** Neumorphism muy marcado: botones, áreas, bordes con relieve claro. */
-  const neuRaised = isDark
-    ? `14px 14px 28px ${neu.shadowDark}, -14px -14px 28px ${neu.shadowLight}`
-    : `14px 14px 28px ${neu.shadowDark}, -14px -14px 28px ${neu.shadowLight}`;
-  const neuRaisedStrong = isDark
-    ? `18px 18px 36px ${neu.shadowDark}, -18px -18px 36px ${neu.shadowLight}`
-    : `18px 18px 36px ${neu.shadowDark}, -18px -18px 36px ${neu.shadowLight}`;
-  const neuRaisedExtra = isDark
-    ? `22px 22px 44px ${neu.shadowDark}, -22px -22px 44px ${neu.shadowLight}`
-    : `22px 22px 44px ${neu.shadowDark}, -22px -22px 44px ${neu.shadowLight}`;
-  /** Hundido profundo (input, área contenido). */
-  const neuInset = isDark
-    ? `inset 12px 12px 24px ${neu.insetDark}, inset -12px -12px 24px ${neu.insetLight}`
-    : `inset 12px 12px 24px ${neu.insetDark}, inset -12px -12px 24px ${neu.insetLight}`;
-  const neuInsetSoft = isDark
-    ? `inset 8px 8px 16px ${neu.insetDark}, inset -8px -8px 16px ${neu.insetLight}`
-    : `inset 8px 8px 16px ${neu.insetDark}, inset -8px -8px 16px ${neu.insetLight}`;
+  const neuRaised = `0 3px 12px ${neu.shadowDark}, inset 0 1px 0 ${neu.shadowLight}`;
+  const neuRaisedStrong = `0 6px 18px ${neu.shadowDark}, inset 0 1px 0 ${neu.shadowLight}`;
+  const neuRaisedExtra = `0 16px 48px ${neu.shadowDark}, inset 0 1px 0 ${neu.shadowLight}`;
+  const neuInset = `inset 0 2px 7px ${neu.insetDark}`;
+  const neuInsetSoft = `inset 0 1px 4px ${neu.insetDark}`;
 
   const hexToRgba = (hex: string, a: number) => {
     const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
@@ -117,26 +106,26 @@ export function createOndaTheme(mode: OndaMode, options?: OndaThemeOptions) {
   };
   /** Botones Onda: triple sombra = relieve + highlight interior (convexo neumórfico). */
   const neuRaisedColored = (hex: string) =>
-    `14px 14px 28px ${hexToRgba(hex, 0.6)}, -14px -14px 28px rgba(255,255,255,0.94), inset 3px 3px 6px rgba(255,255,255,0.35)`;
+    `0 5px 14px ${hexToRgba(hex, 0.22)}, inset 0 1px 0 rgba(255,255,255,0.35)`;
   const neuRaisedColoredHover = (hex: string) =>
-    `18px 18px 36px ${hexToRgba(hex, 0.65)}, -18px -18px 36px rgba(255,255,255,0.98), inset 3px 3px 6px rgba(255,255,255,0.4)`;
+    `0 7px 18px ${hexToRgba(hex, 0.28)}, inset 0 1px 0 rgba(255,255,255,0.4)`;
   /** Sólido 100%: solo sombra exterior (sin inset), color plano neumórfico. */
   const neuRaisedColoredSolid = (hex: string) =>
-    `14px 14px 28px ${hexToRgba(hex, 0.5)}, -14px -14px 28px rgba(255,255,255,0.9)`;
+    `0 5px 14px ${hexToRgba(hex, 0.22)}`;
   const neuRaisedColoredSolidHover = (hex: string) =>
-    `18px 18px 36px ${hexToRgba(hex, 0.55)}, -18px -18px 36px rgba(255,255,255,0.95)`;
+    `0 7px 18px ${hexToRgba(hex, 0.28)}`;
   /** Estado pulsado (botón Onda): hundido. */
   const neuPressedColored = (hex: string) =>
-    `inset 8px 8px 16px ${hexToRgba(hex, 0.5)}, inset -8px -8px 16px rgba(0,0,0,0.15)`;
+    `inset 0 2px 6px ${hexToRgba(hex, 0.28)}`;
 
   /** Extruido neumórfico: luz arriba-izquierda, sombra abajo-derecha (píldoras de intuición). */
-  const extruded = `-4px -4px 8px ${neu.shadowLight}, 4px 4px 8px ${neu.shadowDark}`;
-  const extrudedHover = `-6px -6px 12px ${neu.shadowLight}, 6px 6px 12px ${neu.shadowDark}`;
+  const extruded = neuRaised;
+  const extrudedHover = neuRaisedStrong;
 
   const shadow = {
     s1: neuRaisedStrong,
     s2: neuRaised,
-    s3: isDark ? `4px 4px 8px ${neu.shadowDark}, -4px -4px 8px ${neu.shadowLight}` : `4px 4px 8px ${neu.shadowDark}, -4px -4px 8px ${neu.shadowLight}`,
+    s3: neuRaised,
     glassInset: neuInsetSoft,
     glassInsetStrong: neuInset,
     spectralEdge: "none",
@@ -166,7 +155,9 @@ export function createOndaTheme(mode: OndaMode, options?: OndaThemeOptions) {
     mono: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace`,
   } as const;
 
-  const pageBg = neu.bg;
+  const pageBg = isDark
+    ? "radial-gradient(ellipse at 15% 0%, #2d4660, transparent 60%), #182335"
+    : "radial-gradient(ellipse at 12% 8%, rgba(255,172,98,.24), transparent 47%), radial-gradient(ellipse at 90% 20%, rgba(89,185,171,.17), transparent 52%), radial-gradient(ellipse at 78% 96%, rgba(139,123,214,.14), transparent 55%), #f4efe9";
 
   const grad = {
     pageBg,
@@ -185,33 +176,40 @@ export function createOndaTheme(mode: OndaMode, options?: OndaThemeOptions) {
     plate: neu.surface,
   } as const;
 
+  const blur = options?.useFallback ? "none" : "blur(16px)";
+  const glassBlur = { backdropFilter: blur, WebkitBackdropFilter: blur };
   const fx = {
     /** Panel/card elevado (neumorphism). */
     glass: {
       background: neu.surface,
+      ...glassBlur,
       border: `1px solid ${neu.border}`,
       boxShadow: neuRaised,
     } satisfies CSSProperties,
     glassSoft: {
       background: neu.surface,
+      ...glassBlur,
       border: `1px solid ${neu.borderSoft}`,
       boxShadow: neuRaised,
     } satisfies CSSProperties,
     /** Botón/card elevado más marcado. */
     crystal: {
       background: neu.surface,
+      ...glassBlur,
       border: `1px solid ${neu.border}`,
       boxShadow: neuRaisedStrong,
     } satisfies CSSProperties,
     /** Input/campo hundido. */
     plate: {
       background: neu.surface,
+      ...glassBlur,
       border: `1px solid ${neu.border}`,
       boxShadow: neuInsetSoft,
     } satisfies CSSProperties,
     /** Hundido (pressed state). */
     pressed: {
       background: neu.surface,
+      ...glassBlur,
       border: `1px solid ${neu.border}`,
       boxShadow: neuInset,
     } satisfies CSSProperties,
@@ -229,8 +227,8 @@ export function createOndaTheme(mode: OndaMode, options?: OndaThemeOptions) {
     palette,
     neuColors: NEU_COLORS,
     glass,
-    blur: "none",
-    useFallback: false,
+    blur,
+    useFallback: options?.useFallback ?? false,
     neu,
   } as const;
 }
