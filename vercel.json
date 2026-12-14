@@ -1,4 +1,5 @@
 {
   "framework": "nextjs",
-  "buildCommand": "next build"
+  "buildCommand": "next build",
+  "ignoreCommand": "if [ \"$VERCEL_GIT_COMMIT_REF\" = \"onda-glass-reconstruccion\" ]; then exit 1; else exit 0; fi"
 }

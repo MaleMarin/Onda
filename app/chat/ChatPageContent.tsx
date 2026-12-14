@@ -1419,10 +1419,7 @@ export function ChatPageContent({ initialEje = null }: ChatPageContentProps) {
     !isMenuIntroActive &&
     hasStreamedOrPendingModel;
   /** Mismo shell en local y en embed: altura acotada para que el área de mensajes haga scroll (no se quede pegado). */
-  const shellStyle: CSSProperties =
-    currentEje === null
-      ? { ...S.shell, flex: "0 0 auto", minHeight: 420, maxHeight: "calc(100dvh - 48px)", display: "flex", flexDirection: "column", overflow: "hidden" }
-      : S.shell;
+  const shellStyle: CSSProperties = S.shell;
 
   const pageStyle: CSSProperties = {
     ...S.page,
@@ -1486,7 +1483,7 @@ export function ChatPageContent({ initialEje = null }: ChatPageContentProps) {
     justifyContent: "flex-start",
     alignContent: "flex-start",
     gap: compact ? 6 : 8,
-    padding: currentEje === null ? "8px 14px 32px 14px" : "8px 14px 32px 14px",
+    padding: currentEje === null ? "16px 18px" : "8px 14px 32px 14px",
   };
 
   const disabledCursor = loading ? "not-allowed" : "pointer";
@@ -1678,11 +1675,13 @@ export function ChatPageContent({ initialEje = null }: ChatPageContentProps) {
     </a>
     <div
       className="onda-shell"
+      data-onda-home={currentEje === null ? "1" : "0"}
       style={shellStyle}
       data-onda-low-bandwidth={userPrefs.bandwidthMode === "low" ? "1" : "0"}
     >
       {/* Header: logo, nombre y botón borrar conversación (privacidad). */}
       <div
+        className="onda-topbar"
         style={{
           ...headerStyle,
           flexShrink: 0,
@@ -1711,8 +1710,8 @@ export function ChatPageContent({ initialEje = null }: ChatPageContentProps) {
             <img
               src="/favicon-onda.png?v=8"
               alt=""
-              width={compact ? 80 : 104}
-              height={compact ? 80 : 104}
+              width={52}
+              height={52}
               style={{ display: "block", objectFit: "contain", flexShrink: 0 }}
             />
             <div aria-hidden="true" style={{ fontWeight: 600, fontSize: compact ? "1.0625rem" : "1.25rem", letterSpacing: ".04em", color: t.c.ink }}>
@@ -1776,40 +1775,26 @@ export function ChatPageContent({ initialEje = null }: ChatPageContentProps) {
           >
           {currentEje === null ? (
             <>
-              {messages.length > 0 && (
-                <div
-                  key={messages[0].id}
-                  className="bubble-in"
-                  style={{ ...S.row(false) }}
-                >
-                  <ChatBubble
-                    message={messages[0]}
-                    color={ejeColor}
-                    compact={compact}
-                    theme={t}
-                    uiLocale={CHAT_UI_LOCALE}
-                    onMenuIntroChipClick={handleMenuIntroChipClick}
-                    hideActions={true}
-                    lowBandwidth={userPrefs.bandwidthMode === "low"}
-                  />
-                </div>
-              )}
+              <section className="onda-welcome-hero" aria-labelledby="onda-welcome-title">
+                <h1 id="onda-welcome-title">Comprende la información, con más criterio</h1>
+                <p>Onda te ayuda a comprender lo que ves, escuchas y recibes, a resolver dudas de tu vida digital y a tomar tus propias decisiones.</p>
+                <p className="onda-welcome-choice">¿Con qué Onda quieres empezar?</p>
+              </section>
               <div
                 style={{
                   width: "100%",
-                  maxWidth: 560,
+                  maxWidth: 1000,
                   alignSelf: "center",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 14,
-                  marginTop: 4,
-                  marginBottom: 8,
+                  display: "grid",
+                  gap: 12,
+                  marginTop: 0,
+                  marginBottom: 4,
                   position: "relative",
                   zIndex: 11,
                   boxSizing: "border-box",
                   padding: "0 2px",
                 }}
-                className={highlightOndaButtons ? "onda-picker-highlight" : undefined}
+                className={`onda-hero-picker${highlightOndaButtons ? " onda-picker-highlight" : ""}`}
               >
                 {ORDERED_EJES.map((eje, idx) => {
                   const config = EJE_CONFIGS[eje];
@@ -1824,12 +1809,12 @@ export function ChatPageContent({ initialEje = null }: ChatPageContentProps) {
                       aria-label={buildEjePickerAriaLabel(CHAT_UI_LOCALE, config.name, cardSubtitle, isPreferred)}
                       onClick={() => pickEje(eje)}
                       style={{
-                        padding: "22px 24px",
-                        borderRadius: 24,
-                        border: isPreferred ? "3px solid rgba(255,255,255,0.95)" : "none",
+                        padding: "16px 18px",
+                        borderRadius: 20,
+                        border: "1px solid rgba(255,255,255,.78)",
                         outline: isPreferred ? `3px solid ${neuPickerColorMap[eje]}` : "none",
                         outlineOffset: 3,
-                        background: neuPickerColorMap[eje],
+                        background: `linear-gradient(145deg, ${neuPickerColorMap[eje]} 0%, color-mix(in srgb, ${neuPickerColorMap[eje]} 84%, #182438) 100%)`,
                         color: "#fff",
                         cursor: "pointer",
                         touchAction: "manipulation",
@@ -1845,7 +1830,7 @@ export function ChatPageContent({ initialEje = null }: ChatPageContentProps) {
                       }}
                     >
                       <span style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                        <span style={{ fontSize: "1.375rem", fontWeight: 700, lineHeight: 1.2 }}>{config.name}</span>
+                        <span style={{ fontSize: "1.15rem", fontWeight: 700, lineHeight: 1.2 }}>{config.name}</span>
                         {isPreferred && (
                           <span
                             style={{
@@ -1860,7 +1845,7 @@ export function ChatPageContent({ initialEje = null }: ChatPageContentProps) {
                           </span>
                         )}
                       </span>
-                      <span style={{ fontSize: "1.0625rem", fontWeight: 400, lineHeight: 1.45, color: "rgba(255,255,255,0.94)" }}>
+                      <span style={{ fontSize: "1rem", fontWeight: 400, lineHeight: 1.4, color: "#fff" }}>
                         {cardSubtitle}
                       </span>
                     </button>
@@ -2127,7 +2112,7 @@ export function ChatPageContent({ initialEje = null }: ChatPageContentProps) {
         )}
 
         {/* Composer */}
-        <div style={S.composer}>
+        <div className="onda-composer" style={S.composer}>
           {stripBottomChrome && (
             <div
               style={{
@@ -2305,6 +2290,7 @@ export function ChatPageContent({ initialEje = null }: ChatPageContentProps) {
 
           {/* Input row */}
           <form
+            className="onda-composer-form"
             aria-label={mc.formComposerAria}
             onSubmit={(e) => { e.preventDefault(); handleSend(e); }}
             style={{ display: "flex", gap: 10, alignItems: "center" }}
@@ -2393,14 +2379,16 @@ export function ChatPageContent({ initialEje = null }: ChatPageContentProps) {
             </span>
           </form>
           <div
+            className="onda-footer"
             style={{
               display: "flex",
-              flexDirection: "column",
+              flexDirection: "row",
+              flexWrap: "wrap",
               justifyContent: "center",
               alignItems: "center",
               gap: 6,
-              marginTop: 12,
-              paddingTop: 12,
+              marginTop: 8,
+              paddingTop: 8,
               borderTop: `1px solid ${t.glass.borderSoft}`,
             }}
           >
@@ -2418,7 +2406,7 @@ export function ChatPageContent({ initialEje = null }: ChatPageContentProps) {
                 height={50}
                 style={{
                   display: "block",
-                  height: compact ? 26 : 30,
+                  height: 22,
                   width: "auto",
                   maxWidth: "min(220px, 88%)",
                   objectFit: "contain",
