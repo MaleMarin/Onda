@@ -155,6 +155,42 @@ button[data-onda-send]:focus{background:${SEND_ORANGE} !important;color:#fff !im
   .onda-shell header{padding-left:14px!important;padding-right:14px!important}
   .onda-page-wrap:not([data-onda-embed="1"]){padding:max(10px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom)) 12px!important}
 }
+/* First-screen layout: actual chat, not promotional splash. */
+.onda-page-wrap{padding:clamp(8px,2vh,20px) clamp(8px,3vw,24px)!important}
+.onda-topbar{align-items:center!important;padding:10px 18px!important;gap:8px!important}
+.onda-welcome-hero{max-width:740px;text-align:center;margin: auto auto 4px; padding:0 8px;color:#26364a}
+.onda-welcome-hero h1{font-size:clamp(1.55rem,3.4vw,2.55rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 12px;font-weight:600}
+.onda-welcome-hero p{margin:0 auto 10px;max-width:620px;font-size:clamp(.95rem,1.5vw,1.05rem);line-height:1.45}
+.onda-welcome-hero .onda-welcome-choice{font-weight:600;margin-bottom:4px}
+.onda-hero-picker{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:auto!important}
+.onda-hero-picker button{min-height:108px;justify-content:flex-start}
+.onda-composer{padding:10px 16px!important}
+.onda-footer{line-height:1.3}
+.onda-footer p{max-width:none!important;padding:0!important}
+.onda-footer a{flex-shrink:0}
+@media(max-width:620px){
+  .onda-topbar img{width:38px!important;height:38px!important}
+  .onda-topbar{padding:6px 10px!important}
+  .onda-topbar button{font-size:.7rem!important;padding:4px 8px!important}
+  .onda-hero-picker{grid-template-columns:1fr;gap:6px!important}
+  .onda-hero-picker button{min-height:44px;padding:9px 12px!important;gap:3px!important;border-radius:13px!important}
+  .onda-hero-picker button>span{font-size:.9rem!important}
+  .onda-welcome-hero h1{font-size:1.35rem;margin-bottom:6px}
+  .onda-welcome-hero p{font-size:.86rem;margin-bottom:5px}
+  .onda-messages-inner:has(.onda-welcome-hero){padding:8px!important;gap:4px!important}
+  .onda-composer{padding:8px!important}
+  .onda-composer-form{gap:5px!important;flex-wrap:wrap}
+  .onda-composer-form input[type=text]{min-width:100px!important;padding:0 10px!important}
+  .onda-composer-form button[data-onda-send]{padding:0 10px!important}
+  .onda-footer{gap:3px!important;margin-top:5px!important;padding-top:5px!important}
+  .onda-footer p{font-size:.65rem!important}
+}
+@media(max-height:740px) and (min-width:621px){
+  .onda-welcome-hero h1{font-size:1.8rem;margin-bottom:7px}
+  .onda-welcome-hero p{margin-bottom:6px}
+  .onda-hero-picker button{min-height:92px;padding:12px!important}
+  .onda-footer{margin-top:5px!important;padding-top:5px!important}
+}
 /* Bajo consumo: menos sombras y animaciones en la carcasa del chat */
 .onda-shell[data-onda-low-bandwidth="1"] .bubble-in{animation:none!important}
 `;
