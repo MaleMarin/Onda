@@ -40,7 +40,7 @@ export function ondaStyles(t: OndaTheme) {
       padding: "24px 20px 24px 20px",
       fontFamily: t.font.ui,
       color: t.c.ink,
-      background: t.grad.pageBg,
+      background: t.isDark ? t.grad.pageBg : "radial-gradient(ellipse at 14% 15%, #ffc5a6 0%, transparent 43%), radial-gradient(ellipse at 88% 18%, #9edbd3 0%, transparent 44%), radial-gradient(ellipse at 82% 88%, #c7b4ef 0%, transparent 46%), #f5eee8",
       transition: "background 0.3s ease",
       position: "relative",
     } satisfies CSSProperties,
@@ -48,7 +48,9 @@ export function ondaStyles(t: OndaTheme) {
     /** Panel principal: tarjeta blanca/clara sobre fondo gris (como diseño de referencia). */
     shell: {
       ...t.fx.crystal,
-      background: t.glass.bg,
+      background: t.isDark ? "rgba(23,37,57,.60)" : "linear-gradient(135deg, rgba(255,255,255,.58), rgba(255,255,255,.20) 45%, rgba(255,255,255,.44))",
+      backdropFilter: t.blur,
+      WebkitBackdropFilter: t.blur,
       /** 100% + maxWidth evita scroll horizontal en iframes móviles (vw a veces usa el viewport del padre). */
       width: "100%",
       maxWidth: "min(960px, 100%)",
@@ -58,8 +60,8 @@ export function ondaStyles(t: OndaTheme) {
       overflow: "hidden",
       display: "flex",
       flexDirection: "column",
-      border: `1px solid ${glassBorder}`,
-      boxShadow: t.shadow.neuRaisedExtra,
+      border: "1px solid rgba(255,255,255,.86)",
+      boxShadow: "0 22px 64px rgba(50,59,85,.17), inset 0 1px 1px rgba(255,255,255,.95), inset 0 -1px 1px rgba(85,129,165,.15)",
       transition: "box-shadow 0.18s ease, transform 0.18s ease",
       position: "relative",
       zIndex: 1,
@@ -79,7 +81,7 @@ export function ondaStyles(t: OndaTheme) {
       alignItems: "center",
       justifyContent: "space-between",
       padding: "12px 20px",
-      background: t.glass.bg,
+      background: t.isDark ? "rgba(30,44,65,.64)" : "linear-gradient(120deg, rgba(255,255,255,.65), rgba(255,255,255,.26))",
       border: "none",
       borderBottom: `1px solid ${glassBorderSoft}`,
       boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
@@ -139,8 +141,8 @@ export function ondaStyles(t: OndaTheme) {
       padding: 24,
       overflow: "auto",
       scrollBehavior: "smooth",
-      background: t.isDark ? "rgba(21,32,48,.44)" : "rgba(255,255,255,.44)",
-      boxShadow: "none",
+      background: t.isDark ? "rgba(21,32,48,.30)" : "linear-gradient(150deg, rgba(255,255,255,.35), rgba(255,255,255,.10))",
+      boxShadow: "inset 0 1px 1px rgba(255,255,255,.7)",
       margin: 16,
       borderRadius: 24,
       border: "none",
@@ -236,7 +238,7 @@ export function ondaStyles(t: OndaTheme) {
 
     /** Área inferior (composer): neumorphism, sin franja gris debajo del input. */
     composer: {
-      background: t.glass.bg,
+      background: t.isDark ? "rgba(30,44,65,.72)" : "linear-gradient(125deg, rgba(255,255,255,.78), rgba(255,255,255,.38))",
       padding: "12px 20px",
       border: "none",
       borderTop: `1px solid ${glassBorderSoft}`,
